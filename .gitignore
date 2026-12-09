@@ -1,0 +1,40 @@
+# Данные приложения и секреты — НЕ попадать в репозиторий.
+data/
+accounts.json
+chats_store.json
+lock.json
+sync_config.json
+ai_config.json
+accounts_export.json
+accounts_export.txt
+backups/
+uploads/
+sync/
+chats/
+
+# Логи и pid-файлы сервера
+*.log
+*.pid
+server.log
+server.pid
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+
+# Среда / IDE
+.env
+.env.*
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Архивы
+*.zip
+*.tar
+*.gz
