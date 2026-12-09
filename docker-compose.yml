@@ -1,0 +1,22 @@
+# Cloud Chat — запуск в фоне, всегда активен, данные сохраняются.
+# Один раз:  docker compose up -d
+# После этого приложение доступно по URL и перезапускается автоматически.
+services:
+  cloud-chat:
+    build: .
+    image: cloud-chat:latest
+    container_name: cloud-chat
+    restart: unless-stopped        # Постоянно запускается при перезагрузках и сбоях.
+    ports:
+      - "8000:8000"                # Локально: http://localhost:8000
+    environment:
+      - PORT=8000                  # Порт внутри контейнера (можно изменить).
+      - DATA_DIR=/app/data         # Все данные (аккаунты, чаты, сессии) — сюда.
+    volumes:
+      # Постоянное хранение всех данных приложения.
+      - ./data:/app/data
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
