@@ -1,0 +1,23 @@
+# Локальные данные и кэши — не копируем в контейнер.
+data/
+backups/
+uploads/
+sync/
+chats/
+__pycache__/
+*.pyc
+*.pyo
+.env
+*.log
+*.pid
+server.log
+server.pid
+accounts.json
+chats_store.json
+lock.json
+sync_config.json
+cloud-chat.zip
+.git/
+.vscode/
+.idea/
+*.md
